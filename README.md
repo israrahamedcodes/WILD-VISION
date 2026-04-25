@@ -1,3 +1,4 @@
+# Major Project
 # 🌿 Wild Vision - Wildlife Detection System
 
 A production-ready wildlife detection system powered by YOLO11, featuring real-time webcam streaming, 2-layer verification, MongoDB database, and email alerts.
