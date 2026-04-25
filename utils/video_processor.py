@@ -35,7 +35,11 @@ class WebcamProcessor:
         """Start webcam capture."""
         try:
             # Open camera (supports both index and URL)
-            self.cap = cv2.VideoCapture(self.camera_index)
+            import platform
+            if isinstance(self.camera_index, int) and platform.system() == 'Windows':
+                self.cap = cv2.VideoCapture(self.camera_index, cv2.CAP_DSHOW)
+            else:
+                self.cap = cv2.VideoCapture(self.camera_index)
             
             if not self.cap.isOpened():
                 return False

@@ -47,11 +47,11 @@ def show_home_page():
         # CTA Buttons
         btn_col1, btn_col2, btn_col3 = st.columns([1.5, 1.5, 2])
         with btn_col1:
-            if st.button("🚀 Start Detection", use_container_width=True, type="primary"):
+            if st.button("🚀 Start Detection", width="stretch", type="primary"):
                 st.session_state['current_page'] = "📹 Webcam Detection"
                 st.rerun()
         with btn_col2:
-            if st.button("📖 Learn More", use_container_width=True, type="secondary"):
+            if st.button("📖 Learn More", width="stretch", type="secondary"):
                 st.session_state['current_page'] = "📊 Dashboard"
                 st.rerun()
     
@@ -478,7 +478,7 @@ def show_home_page():
     
     col1, col2, col3 = st.columns([1, 1, 1])
     with col2:
-        if st.button("🚀 Start Free", use_container_width=True, type="primary"):
+        if st.button("🚀 Start Free", width="stretch", type="primary"):
             st.session_state['current_page'] = "📹 Webcam Detection"
             st.rerun()
     

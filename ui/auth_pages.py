@@ -126,9 +126,9 @@ def show_login_page():
 
             col_btn1, col_btn2 = st.columns(2)
             with col_btn1:
-                submit = st.form_submit_button("Sign In", use_container_width=True, type="primary")
+                submit = st.form_submit_button("Sign In", width="stretch", type="primary")
             with col_btn2:
-                if st.form_submit_button("Create Account", use_container_width=True, type="secondary"):
+                if st.form_submit_button("Create Account", width="stretch", type="secondary"):
                     st.session_state['show_signup'] = True
                     st.rerun()
 
@@ -242,9 +242,9 @@ def show_signup_page():
 
             col_btn1, col_btn2 = st.columns(2)
             with col_btn1:
-                submit = st.form_submit_button("Create Account", use_container_width=True, type="primary")
+                submit = st.form_submit_button("Create Account", width="stretch", type="primary")
             with col_btn2:
-                if st.form_submit_button("Back to Login", use_container_width=True, type="secondary"):
+                if st.form_submit_button("Back to Login", width="stretch", type="secondary"):
                     st.session_state['show_signup'] = False
                     st.rerun()
 

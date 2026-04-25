@@ -126,7 +126,7 @@ def show_dashboard():
                 margin=dict(l=20, r=100, t=20, b=20)
             )
             
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width="stretch")
         
         with col_chart2:
             st.markdown("""
@@ -168,8 +168,10 @@ def show_dashboard():
                     showgrid=False
                 ),
                 xaxis=dict(
-                    title='Count',
-                    titlefont=dict(color='#94a3b8', size=12),
+                    title=dict(
+                        text='Count',
+                        font=dict(color='#94a3b8', size=12)
+                    ),
                     tickfont=dict(color='#94a3b8', size=11),
                     gridcolor='rgba(255, 255, 255, 0.1)',
                     showgrid=True
@@ -181,7 +183,7 @@ def show_dashboard():
                 margin=dict(l=10, r=50, t=20, b=40)
             )
             
-            st.plotly_chart(fig_bar, use_container_width=True)
+            st.plotly_chart(fig_bar, width="stretch")
     else:
         st.markdown("""
         <div class="glass-card" style="text-align: center; padding: 60px 40px;">
@@ -227,7 +229,7 @@ def show_dashboard():
             })
         
         df = pd.DataFrame(table_data)
-        st.dataframe(df, hide_index=True, use_container_width=True, height=350)
+        st.dataframe(df, hide_index=True, width="stretch", height=350)
         
         # Summary stats
         col1, col2, col3, col4 = st.columns(4)
@@ -325,14 +327,14 @@ def show_dashboard():
     deck = pdk.Deck(
         layers=[radar_core, radar_ring1, radar_ring2],
         initial_view_state=view_state,
-        map_style='mapbox://styles/mapbox/dark-v10',
+        map_style=None,
         tooltip={
             'html': '<b style="color: #ef4444;">📍 {name}</b><br><span style="color: #94a3b8;">Active Monitoring</span>',
             'style': {'backgroundColor': '#1a1f3a', 'color': 'white', 'border': '1px solid #ef4444', 'borderRadius': '8px', 'padding': '10px'}
         }
     )
     
-    st.pydeck_chart(deck, use_container_width=True)
+    st.pydeck_chart(deck, width="stretch")
     
     # Location info
     col1, col2, col3 = st.columns(3)
@@ -409,7 +411,7 @@ def show_dashboard():
                         st.image(
                             img,
                             caption=f"{config.CLASS_EMOJIS.get(snap['species'], '')} {snap['species']} - {snap['confidence']:.0%}",
-                            use_column_width=True
+                            width="stretch"
                         )
                     except Exception as e:
                         st.warning(f"⚠️ Image not found")

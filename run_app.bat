@@ -1,0 +1,6 @@
+@echo off
+echo Starting Wild Vision...
+echo Using virtual environment...
+call venv\Scripts\activate
+python -m streamlit run app.py
+pause

@@ -52,7 +52,9 @@ def load_model():
         if not hasattr(model, 'names') or model.names is None or len(model.names) == 0:
             raise ValueError("Model loaded but has no class names")
         
-        st.success(f"✅ YOLO model loaded! Detecting: {', '.join(model.names.values())}")
+        st.success(f"✅ YOLO model loaded on {model.device}! Detecting: {', '.join(model.names.values())}")
+        if str(model.device) != 'cpu':
+             st.toast(f"🚀 Acceleration enabled: {torch.cuda.get_device_name(0)}")
         return model
         
     except Exception as e:

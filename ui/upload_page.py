@@ -153,10 +153,10 @@ def show_upload_page():
             margin-bottom: 16px;
         ">📷 Original Image</h3>
         """, unsafe_allow_html=True)
-        st.image(image, use_column_width=True)
+        st.image(image, width="stretch")
     
     # Detection button
-    if st.button("🔍 Detect Wildlife", type="primary", use_container_width=True):
+    if st.button("🔍 Detect Wildlife", type="primary", width="stretch"):
         with col2:
             st.markdown("""
             <h3 style="
@@ -175,7 +175,8 @@ def show_upload_page():
                 with col2:
                     result_image = draw_boxes(image_bgr, result['layer2_detections'])
                     result_image_rgb = cv2.cvtColor(result_image, cv2.COLOR_BGR2RGB)
-                    st.image(result_image_rgb, use_column_width=True)
+                    # Use standard array display
+                    st.image(result_image_rgb, width="stretch", channels="RGB")
                 
                 # Get all detected species
                 detected_species = {}

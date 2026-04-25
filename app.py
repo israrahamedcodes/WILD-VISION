@@ -91,27 +91,27 @@ def main():
         """, unsafe_allow_html=True)
     
     with header_col2:
-        if st.button("🏠 Home", use_container_width=True, type="primary" if st.session_state['current_page'] == "🏠 Home" else "secondary"):
+        if st.button("🏠 Home", width="stretch", type="primary" if st.session_state['current_page'] == "🏠 Home" else "secondary"):
             st.session_state['current_page'] = "🏠 Home"
             st.rerun()
     
     with header_col3:
-        if st.button("📊 Dashboard", use_container_width=True, type="primary" if st.session_state['current_page'] == "📊 Dashboard" else "secondary"):
+        if st.button("📊 Dashboard", width="stretch", type="primary" if st.session_state['current_page'] == "📊 Dashboard" else "secondary"):
             st.session_state['current_page'] = "📊 Dashboard"
             st.rerun()
     
     with header_col4:
-        if st.button("📹 Webcam", use_container_width=True, type="primary" if st.session_state['current_page'] == "📹 Webcam Detection" else "secondary"):
+        if st.button("📹 Webcam", width="stretch", type="primary" if st.session_state['current_page'] == "📹 Webcam Detection" else "secondary"):
             st.session_state['current_page'] = "📹 Webcam Detection"
             st.rerun()
     
     with header_col5:
-        if st.button("📤 Upload", use_container_width=True, type="primary" if st.session_state['current_page'] == "📤 Upload Image" else "secondary"):
+        if st.button("📤 Upload", width="stretch", type="primary" if st.session_state['current_page'] == "📤 Upload Image" else "secondary"):
             st.session_state['current_page'] = "📤 Upload Image"
             st.rerun()
     
     with header_col6:
-        if st.button("⚙️ Settings", use_container_width=True, 
+        if st.button("⚙️ Settings", width="stretch", 
                     type="primary" if st.session_state.get('show_settings', False) else "secondary"):
             st.session_state['show_settings'] = not st.session_state.get('show_settings', False)
             st.rerun()
@@ -151,7 +151,7 @@ def main():
         # Logout button in settings panel
         col1, col2, col3 = st.columns([1, 1, 1])
         with col2:
-            if st.button("🚪 Logout", use_container_width=True, type="primary"):
+            if st.button("🚪 Logout", width="stretch", type="primary"):
                 logout_user()
                 st.rerun()
         

@@ -121,7 +121,7 @@ def show_webcam_page():
     col_c1, col_c2, col_c3, col_c4 = st.columns([1.2, 1.2, 1.5, 1])
     
     with col_c1:
-        if st.button("▶️ Start", use_container_width=True, type="primary", 
+        if st.button("▶️ Start", width="stretch", type="primary", 
                     disabled=st.session_state.get('webcam_running', False)):
             if st.session_state['webcam_processor'].start():
                 st.session_state['webcam_running'] = True
@@ -131,7 +131,7 @@ def show_webcam_page():
                 st.error("❌ Failed to start webcam")
     
     with col_c2:
-        if st.button("⏹️ Stop", use_container_width=True, type="secondary",
+        if st.button("⏹️ Stop", width="stretch", type="secondary",
                     disabled=not st.session_state.get('webcam_running', False)):
             st.session_state['webcam_processor'].stop()
             st.session_state['webcam_running'] = False
@@ -307,9 +307,16 @@ def show_webcam_page():
                 detections = []
             
             # Display frame
-            display_frame = cv2.cvtColor(processed_frame, cv2.COLOR_BGR2RGB)
-            with video_col:
-                video_placeholder.image(display_frame, channels="RGB", use_column_width=True)
+            # Encode to JPEG bytes to avoid MediaFileHandler issues with rapid updates
+            success, buffer = cv2.imencode('.jpg', processed_frame)
+            
+            if success:
+                try:
+                    with video_col:
+                        video_placeholder.image(buffer.tobytes(), channels="BGR", width="stretch")
+                except Exception as e:
+                    # Ignore occasional display errors to prevent app crash
+                    pass
             
             # Show stats
             with stats_col:
@@ -335,7 +342,8 @@ def show_webcam_page():
                     </div>
                     """, unsafe_allow_html=True)
             
-            time.sleep(0.01)
+            # Limit FPS to avoid overwhelming browser (target ~30 FPS)
+            time.sleep(0.033)
             
             if not st.session_state.get('webcam_running', False):
                 break

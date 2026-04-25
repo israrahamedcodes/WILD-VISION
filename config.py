@@ -115,7 +115,7 @@ SESSION_TIMEOUT = 60
 
 # ==================== PERFORMANCE ====================
 # Model device (use "cpu" if no GPU available)
-DEVICE = "cpu"  # Set to "0" for GPU, "cpu" for CPU-only
+DEVICE = "0"  # Set to "0" for GPU, "cpu" for CPU-only
 
 # Image size for inference (from training config)
 INFERENCE_SIZE = 416
